@@ -1,0 +1,127 @@
+{
+  "metadata": {
+    "organization": "贝能达医养康研究院",
+    "dataset": "Curated Anti-H. pylori Classic AMP Reference Panel (Stage-1)",
+    "verified_date": "2026-12-30",
+    "public_data_sources": {
+      "DBAASP_v3": {
+        "url": "https://dbaasp.org/peptides",
+        "status": "LIVE_HTTP_200_JSON",
+        "notes": "REST API v3 verified live; supports JSON pagination (?limit=&offset=) and peptide detail queries."
+      },
+      "APD3": {
+        "url": "https://aps.unmc.edu/downloads",
+        "status": "LIVE_HTTP_200_FASTA",
+        "notes": "Direct FASTA downloads by taxonomic kingdom verified accessible."
+      },
+      "DRAMP": {
+        "url": "http://dramp.cpu-bioinfor.org/downloads/",
+        "status": "WAF_403_USE_FIGSHARE_MIRROR",
+        "notes": "Web portal returns HTTP 403 to bare curl; full DRAMP v3/v4 tables available via Figshare archive or browser export."
+      },
+      "CAMP": {
+        "url": "https://camp.bicnirrh.res.in/",
+        "status": "LIVE_HTTP_200_WEB",
+        "notes": "Curated AMP/non-AMP benchmark sets available via web portal."
+      }
+    }
+  },
+  "reference_peptides": [
+    {
+      "id": "REF_TP4",
+      "name": "Tilapia Piscidin 4 (TP4)",
+      "sequence": "FIHHIIGGLFSAGKAIHRLIRRRRR",
+      "length": 25,
+      "c_term_amidated": false,
+      "role": "seed_positive_control",
+      "hpylori_mic_ug_ml": "1.5-3.0",
+      "hemolysis_note": "Moderate-to-high at elevated concentrations; active against MDR CagA+/VacA+ H. pylori in vitro and in vivo",
+      "pepsin_stability_note": "L-form vulnerable to gastric pepsin at F1, L9, F10, L19; His-rich motif confers strong gastric pH 2.0 charge boost",
+      "source_organism": "Oreochromis niloticus (Nile tilapia)"
+    },
+    {
+      "id": "REF_HPA3NT3",
+      "name": "HPA3NT3",
+      "sequence": "FKRLKKLFKKIWNWK",
+      "length": 15,
+      "c_term_amidated": true,
+      "role": "seed_positive_control",
+      "hpylori_mic_ug_ml": "2-8 uM (broad-spectrum; derived from H. pylori ribosomal protein L1 HP(2-20))",
+      "hemolysis_note": "~69.2% hRBC hemolysis at 250 uM driven by F1/F8; F1A/F8A variants drastically reduce toxicity",
+      "pepsin_stability_note": "Contains F1, L4, L7-F8 hotspot, W12, W14; high pepsin susceptibility in native L-form",
+      "source_organism": "Engineered from H. pylori ribosomal protein L1"
+    },
+    {
+      "id": "REF_PGLA_AM1",
+      "name": "PGLa-AM1",
+      "sequence": "GMASKAGSVLGKVAKVALKAAL",
+      "length": 22,
+      "c_term_amidated": true,
+      "role": "seed_positive_control",
+      "hpylori_mic_ug_ml": "~1.0",
+      "hemolysis_note": "Low hemolytic toxicity; rapid bactericidal alpha-helical peptide",
+      "pepsin_stability_note": "Free of F/W/Y aromatic sites; only L10, L18, L22 are pepsin-susceptible, making it an ideal low-aromatic scaffold",
+      "source_organism": "Xenopus amieti (frog skin)"
+    },
+    {
+      "id": "REF_BICARINALIN",
+      "name": "Bicarinalin",
+      "sequence": "KIKIPWGKVKDFLVGGMKAV",
+      "length": 20,
+      "c_term_amidated": true,
+      "role": "seed_positive_control",
+      "hpylori_mic_ug_ml": "4.8 (MIC99); anti-adhesion IC50 < 0.25",
+      "hemolysis_note": "Low hemolysis relative to venom peptides; synergizes with clarithromycin and levofloxacin",
+      "pepsin_stability_note": "High physiological protease stability (Pro5 protects W6); F12-L13 dipeptide is the main gastric pepsin hotspot",
+      "source_organism": "Tetramorium bicarinatum (ant venom)"
+    },
+    {
+      "id": "REF_KR12",
+      "name": "KR-12 (LL-37 18-29)",
+      "sequence": "KRIVQRIKDFLR",
+      "length": 12,
+      "c_term_amidated": true,
+      "role": "seed_positive_control",
+      "hpylori_mic_ug_ml": "16-64 (minimal core of LL-37; full LL-37 ~13.9 uM)",
+      "hemolysis_note": "Very low hemolytic toxicity; short 12-aa sequence enables ultra-low SPPS cost",
+      "pepsin_stability_note": "F10-L11 is a classic pepsin cleavage hotspot",
+      "source_organism": "Homo sapiens (cathelicidin LL-37 core)"
+    },
+    {
+      "id": "REF_SAMP12AA",
+      "name": "SAMP-12aa (Pepsin-Tuned KR-12 Analog)",
+      "sequence": "KRIVQRIKDVIR",
+      "length": 12,
+      "c_term_amidated": true,
+      "role": "pepsin_resistant_benchmark",
+      "hpylori_mic_ug_ml": "8-32",
+      "hemolysis_note": "Low cytotoxicity against human gastric epithelial cells",
+      "pepsin_stability_note": "F10V/L11I eliminates all F/W/Y/L pepsin sites; retains stability in simulated gastric fluid (SGF)",
+      "source_organism": "Synthetic KR-12 derivative"
+    },
+    {
+      "id": "REF_TEMPORIN_1TA",
+      "name": "Temporin-1Ta",
+      "sequence": "FLPLIGRVLSGIL",
+      "length": 13,
+      "c_term_amidated": true,
+      "role": "boundary_control_low_charge",
+      "hpylori_mic_ug_ml": "Weak alone vs Gram-negative; synergistic with cationic AMPs",
+      "hemolysis_note": "Moderate-to-high hydrophobicity; serves as low-charge boundary control",
+      "pepsin_stability_note": "Pro3 partially blocks F1-L2/L4 region, but L9 and L13 remain pepsin-cleavable",
+      "source_organism": "Rana temporaria (frog skin)"
+    },
+    {
+      "id": "CTRL_MELITTIN",
+      "name": "Melittin (Hemolytic Toxicity Control)",
+      "sequence": "GIGAVLKVLTTGLPALISWIKRKRQQ",
+      "length": 26,
+      "c_term_amidated": true,
+      "role": "negative_hemolysis_control",
+      "hpylori_mic_ug_ml": "Potent but non-selective",
+      "hemolysis_note": "Severe human RBC hemolysis (>90% at <10 uM); calibrates upper bound of hemolysis risk model",
+      "pepsin_stability_note": "Multiple L/W sites; used strictly as toxicity calibration control",
+      "source_organism": "Apis mellifera (honeybee venom)"
+    }
+  ]
+}

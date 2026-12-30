@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hpylori-gastric-amp-design"
+version = "0.1.0"
+description = "Acid-stable and pepsin-resistant precision antimicrobial peptide (AI-AMP) de novo design against Helicobacter pylori"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+    { name = "贝能达医养康研究院 (Beinengda Institute of Medicine, Health & Wellness)" }
+]
+dependencies = [
+    "numpy>=1.24",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+cloud = [
+    "pandas>=2.0",
+    "scikit-learn>=1.3",
+    "matplotlib>=3.7",
+    "requests>=2.31",
+    "torch>=2.1",
+    "transformers>=4.38",
+]
+dev = [
+    "pytest>=7.4",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

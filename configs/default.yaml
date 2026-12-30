@@ -1,0 +1,50 @@
+# 贝能达医养康研究院 — Direction C: 耐胃酸/抗胃蛋白酶幽门螺杆菌精准抗菌肽 (AI-AMP)
+# Stage-1 Default Configuration
+
+project:
+  name: "hpylori-gastric-amp-design"
+  organization: "贝能达医养康研究院"
+  direction: "Direction C: Acid-Stable & Pepsin-Resistant Anti-H. pylori AI-AMP Design"
+  seed: 42
+
+peptide_constraints:
+  min_length: 12
+  max_length: 25
+  amidated_c_term: true
+  forbidden_residues: ["C", "M"]   # 避免二硫键错配/氧化与固相合成成本上升
+  target_charge_ph2: [5.0, 9.5]
+  target_charge_ph74: [2.0, 6.0]
+  min_ph_charge_delta: 1.5         # 胃酸 pH 2.0 激活 / 肠道 pH 7.4 衰减开关
+  target_mu_h: [0.40, 0.72]        # Eisenberg alpha-helical hydrophobic moment
+  target_gravy: [-0.80, 0.35]
+  max_pepsin_cleavage_sites: 1
+  max_hemolysis_risk: 0.35
+
+pepsin_rules:
+  # ExPASy PeptideCutter / Keil rules for Gastric Pepsin (pH 1.3 - 3.0)
+  primary_cleavage_residues: ["F", "W", "Y", "L"]
+  proline_blocker: "P"
+  hotspot_multiplier: 1.5          # [FWYL][FWYL] 双疏水高敏酶切位点权重
+  pepsin_resistant_substitutes: ["I", "V", "A"]
+
+evolution:
+  population_size: 120
+  generations: 60
+  mutation_rate: 0.25
+  pepsin_directed_prob: 0.65       # 优先定向消除 Pepsin 易切位点
+  crossover_rate: 0.60
+  top_k_output: 20
+
+cloud_pipeline:
+  dbaasp_api_url: "https://dbaasp.org/peptides"
+  dbaasp_fetch_limit: 200
+  esm2_model_name: "facebook/esm2_t6_8M_UR50D"
+  enable_esm2_filter: true
+  output_dir: "results"
+
+plotting:
+  background_color: "#FFFFFF"
+  primary_color: "#C8102E"         # 学术深红 (Academic Crimson)
+  secondary_color: "#2B2D42"       # 深灰蓝辅助对比色
+  accent_light: "#F4D0D6"          # 浅红填充色
+  dpi: 300

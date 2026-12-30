@@ -1,0 +1,54 @@
+name: Stage-1 Gastric AI-AMP Cloud Pipeline (贝能达医养康研究院)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "scripts/**"
+      - "configs/**"
+      - "data/**"
+      - ".github/workflows/stage1_cloud_pipeline.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  stage1-cloud-amp-design:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install project and cloud dependencies (CPU PyTorch + ESM-2 + Matplotlib)
+        run: |
+          python -m pip install --upgrade pip
+          pip install --index-url https://download.pytorch.org/whl/cpu torch
+          pip install -e ".[dev]"
+          pip install pandas scikit-learn matplotlib requests transformers
+
+      - name: Run unit & smoke tests
+        run: pytest -v tests/test_smoke.py
+
+      - name: Run Stage-1 Gastric AI-AMP Cloud Pipeline (DBAASP + RF + NSGA-II + ESM-2 + Figures)
+        run: python scripts/run_stage1_cloud.py --config configs/default.yaml
+
+      - name: Upload Stage-1 Artifacts (Top-20 CSV, Figures, STAGE1_REPORT.md)
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage1-gastric-amp-results
+          path: |
+            STAGE1_REPORT.md
+            results/top20_gastric_amps.csv
+            results/stage1_metrics.json
+            results/figures/*.png
+          retention-days: 30
